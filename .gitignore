@@ -11,14 +11,18 @@ dist-ssr/
 # Python & ML training artifacts
 __pycache__/
 *.py[cod]
+.pytest_cache/
 .venv/
 venv/
 env/
 training/data/
 
-# Environment & IDE
+# Environment, logs & temp files
 .env
+.env.local
 .env.*
+*.log
+*.tmp
 .vscode/
 .idea/
 .DS_Store

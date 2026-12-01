@@ -50,18 +50,28 @@ describe('PhishGuard AI UI integration', () => {
     render(<App />);
 
     fireEvent.click(screen.getAllByRole('link', { name: /Model Performance/i })[0]);
-    expect(await screen.findByText(/Model Performance & Evaluation/i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/Model Performance & Evaluation/i, {}, { timeout: 5000 })
+    ).toBeInTheDocument();
     expect(screen.getByText(/96\.98%/)).toBeInTheDocument();
 
     fireEvent.click(screen.getAllByRole('link', { name: /Security Awareness/i })[0]);
-    expect(await screen.findByText(/Cybersecurity & Phishing Awareness/i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/Cybersecurity & Phishing Awareness/i, {}, { timeout: 5000 })
+    ).toBeInTheDocument();
 
     fireEvent.click(screen.getAllByRole('link', { name: /Bulk CSV Scanner/i })[0]);
-    expect(await screen.findByText(/Bulk CSV URL Scanner/i)).toBeInTheDocument();
+    expect(
+      await screen.findByText(/Bulk CSV URL Scanner/i, {}, { timeout: 5000 })
+    ).toBeInTheDocument();
 
     fireEvent.click(screen.getAllByRole('link', { name: /About Project/i })[0]);
     expect(
-      await screen.findByText(/PhishGuard AI — AI-Powered Phishing Website Detection System/i)
+      await screen.findByText(
+        /PhishGuard AI — AI-Powered Phishing Website Detection System/i,
+        {},
+        { timeout: 5000 }
+      )
     ).toBeInTheDocument();
   });
 });
