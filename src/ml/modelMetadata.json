@@ -1,0 +1,63 @@
+{
+  "modelName": "PhishGuard Random Forest",
+  "algorithm": "RandomForestClassifier",
+  "version": "1.0.0",
+  "nEstimators": 50,
+  "maxDepth": 14,
+  "featureCount": 20,
+  "featureNames": [
+    "url_length",
+    "hostname_length",
+    "num_dots",
+    "num_subdomains",
+    "num_hyphens_hostname",
+    "num_digits_hostname",
+    "num_special_chars",
+    "has_at_symbol",
+    "has_ip_address",
+    "is_https",
+    "has_suspicious_keywords",
+    "num_suspicious_keywords",
+    "is_shortener",
+    "has_encoded_chars",
+    "excessive_path_depth",
+    "has_unusual_port",
+    "has_repeated_separators",
+    "has_suspicious_hostname",
+    "has_query_params",
+    "query_length"
+  ],
+  "dataset": {
+    "name": "PhiUSIIL Phishing URL Dataset",
+    "source": "UCI Machine Learning Repository (ID 967)",
+    "url": "https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset",
+    "license": "CC BY 4.0",
+    "original_label_convention": "1 = Legitimate, 0 = Phishing",
+    "mapped_target_convention": "1 = Phishing, 0 = Legitimate",
+    "raw_rows": 235795,
+    "deduplicated_rows": 235370,
+    "train_samples": 188296,
+    "test_samples": 47074,
+    "train_phishing": 80416,
+    "train_legitimate": 107880,
+    "test_phishing": 20104,
+    "test_legitimate": 26970,
+    "unique_domains_train": 125852,
+    "unique_domains_test": 31499
+  },
+  "metrics": {
+    "accuracy": 0.969813,
+    "precision": 0.982241,
+    "recall": 0.946429,
+    "f1_score": 0.964003
+  },
+  "thresholds": {
+    "lowMax": 29,
+    "mediumMax": 69,
+    "highMin": 70,
+    "uncertainBand": [
+      0.42,
+      0.58
+    ]
+  }
+}
